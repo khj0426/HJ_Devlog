@@ -5,6 +5,7 @@
     "node": "24.x"
   },
   "scripts": {
+    "prepare": "git config core.hooksPath .githooks",
     "dev": "next dev --turbopack",
     "build": "next build --turbopack",
     "start": "next start",
