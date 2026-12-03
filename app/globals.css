@@ -5,10 +5,13 @@
 @theme { --font-family-sans: 'Inter', sans-serif; }
 
 :root {
+  --graph-label-halo: rgb(255 255 255 / 0.92);
   --sh-class: #7aa2f7; --sh-sign: #89ddff; --sh-string: #9ece6a;
   --sh-keyword: #bb9af7; --sh-comment: #565f89; --sh-jsxliterals: #7aa2f7;
   --sh-property: #73daca; --sh-entity: #e0af68;
 }
+
+.dark { --graph-label-halo: rgb(9 9 11 / 0.92); }
 
 html { min-width: 360px; scrollbar-gutter: stable; }
 body { text-rendering: optimizeLegibility; }

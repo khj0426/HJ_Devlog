@@ -1,3 +1,19 @@
+import type { ComponentType } from 'react';
+
+export type PostMetadata = {
+  slug: string;
+  title: string;
+  description: string;
+  date: string;
+  tags: string[];
+  image?: string;
+};
+
+export type PostModule = {
+  default: ComponentType;
+  post: PostMetadata;
+};
+
 export const postLoaders = {
   "[짧]SVG를 리액트에서 써보자": () => import('./posts/001.mdx'),
   "2023 7월 회고": () => import('./posts/002.mdx'),
@@ -76,6 +92,6 @@ export const postLoaders = {
   "fetch에서 request.signal은 뭘까": () => import('./posts/076.mdx'),
   "pnpm store 캐시로 PR 검증 시간 줄이기": () => import('./posts/077.mdx'),
   "10월 회고": () => import('./posts/078.mdx'),
-} as const;
+} as const satisfies Record<string, () => Promise<PostModule>>;
 
 export type PostSlug = keyof typeof postLoaders;

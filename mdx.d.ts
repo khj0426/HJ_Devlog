@@ -6,7 +6,8 @@ declare module '*.mdx' {
     title: string;
     description: string;
     date: string;
-    image: string;
+    tags: string[];
+    image?: string;
   };
 
   const MDXContent: ComponentType;

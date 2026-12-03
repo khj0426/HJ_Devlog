@@ -11,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: SITE_URL, lastModified: new Date() },
     { url: `${SITE_URL}/resume`, lastModified: new Date() },
+    { url: `${SITE_URL}/graph`, lastModified: new Date() },
     ...posts,
   ];
 }

@@ -3,6 +3,9 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
 import Comments from '@/components/Comments';
+import PostGraph from '@/components/PostGraph';
+import RelatedPosts from '@/components/RelatedPosts';
+import { buildLocalGraph, loadGraphPosts, rankRelatedPosts } from '@/content/graph';
 import { postLoaders, type PostSlug } from '@/content/posts';
 
 type PageProps = { params: Promise<{ slug: string }> };
@@ -38,7 +41,10 @@ export default async function BlogPost({ params }: PageProps) {
   const slug = decodeSlug(paramsValue.slug);
   const loader = postLoaders[slug];
   if (!loader) notFound();
-  const { default: Post } = await loader();
+  const { default: Post, post } = await loader();
+  const posts = await loadGraphPosts();
+  const localGraph = buildLocalGraph(posts, post.slug);
+  const relatedPosts = rankRelatedPosts(posts, post.slug);
   return (
     <>
       <nav
@@ -54,6 +60,16 @@ export default async function BlogPost({ params }: PageProps) {
         </Link>
       </nav>
       <Post />
+      {localGraph.links.length > 0 ? (
+        <section aria-labelledby="post-graph-title" className="mt-12">
+          <div className="mb-3 flex items-center justify-between gap-4">
+            <h2 id="post-graph-title" className="m-0 text-gray-800 dark:text-zinc-200 font-medium">연결된 글</h2>
+            <Link href="/graph" className="text-sm text-gray-500 hover:text-blue-500 dark:text-zinc-400 dark:hover:text-zinc-200">전체 그래프 보기 →</Link>
+          </div>
+          <PostGraph graph={localGraph} currentSlug={post.slug} mode="local" />
+          <RelatedPosts posts={relatedPosts} />
+        </section>
+      ) : null}
       <Comments />
     </>
   );
