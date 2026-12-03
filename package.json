@@ -8,7 +8,7 @@
     "dev": "next dev --turbopack",
     "build": "next build --turbopack",
     "start": "next start",
-    "test": "tsx --test content/graph.test.ts",
+    "test": "tsx --test content/*.test.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
