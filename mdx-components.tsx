@@ -2,8 +2,11 @@ import type { ComponentPropsWithoutRef } from 'react';
 import Link from 'next/link';
 import { highlight } from 'sugar-high';
 
+import { resolvePostImageSource } from '@/content/post-assets';
+
 type HeadingProps = ComponentPropsWithoutRef<'h1'>;
 type AnchorProps = ComponentPropsWithoutRef<'a'>;
+type ImageProps = ComponentPropsWithoutRef<'img'>;
 
 const components = {
   h1: (props: HeadingProps) => <h1 className="font-medium pt-12 mb-0" {...props} />,
@@ -22,6 +25,13 @@ const components = {
     if (href?.startsWith('#')) return <a href={href} className={className} {...props}>{children}</a>;
     return <a href={href} target="_blank" rel="noopener noreferrer" className={className} {...props}>{children}</a>;
   },
+  img: ({ src, ...props }: ImageProps) => (
+    <img
+      src={typeof src === 'string' ? resolvePostImageSource(src) : src}
+      loading="lazy"
+      {...props}
+    />
+  ),
   code: ({ children, ...props }: ComponentPropsWithoutRef<'code'>) => {
     const codeHTML = highlight(children as string);
     return <code dangerouslySetInnerHTML={{ __html: codeHTML }} {...props} />;
