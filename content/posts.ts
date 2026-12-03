@@ -92,6 +92,7 @@ export const postLoaders = {
   "fetch에서 request.signal은 뭘까": () => import('./posts/076.mdx'),
   "pnpm store 캐시로 PR 검증 시간 줄이기": () => import('./posts/077.mdx'),
   "10월 회고": () => import('./posts/078.mdx'),
+  "11월 회고": () => import('./posts/079.mdx'),
 } as const satisfies Record<string, () => Promise<PostModule>>;
 
 export type PostSlug = keyof typeof postLoaders;
