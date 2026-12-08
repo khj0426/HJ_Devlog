@@ -93,6 +93,7 @@ export const postLoaders = {
   "pnpm store 캐시로 PR 검증 시간 줄이기": () => import('./posts/077.mdx'),
   "10월 회고": () => import('./posts/078.mdx'),
   "11월 회고": () => import('./posts/079.mdx'),
+  "입사 2일차의 생각": () => import('./posts/080.mdx'),
 } as const satisfies Record<string, () => Promise<PostModule>>;
 
 export type PostSlug = keyof typeof postLoaders;
