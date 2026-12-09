@@ -182,7 +182,7 @@ export default function ResumePage() {
         <div className="resume-entry">
           <EntryHeader title="샐러드랩" period="2026.12.07 — 현재" />
         </div>
-        <Experience company="(주)토스증권" period="2025.03 — 현재" role="Operations Optimization Team · Frontend Ops Developer · 계약직 (2025.12 — 현재)" secondaryRole="Product Stability Team · Frontend Developer Assistant · 인턴 (2025.03 — 2025.12)" intro="전화·채팅 상담의 고객·계좌 조회부터 기록 생성, 화면 간 동기화까지 개발하고 출시 후 운영 문제를 개선했어요." details={tossDetails} />
+        <Experience company="(주)토스증권" period="2025.03 — 2026.12.01" role="Operations Optimization Team · Frontend Ops Developer · 계약직 (2025.12 — 2026.12.01)" secondaryRole="Product Stability Team · Frontend Developer Assistant · 인턴 (2025.03 — 2025.12)" intro="전화·채팅 상담의 고객·계좌 조회부터 기록 생성, 화면 간 동기화까지 개발하고 출시 후 운영 문제를 개선했어요." details={tossDetails} />
         <Experience company="(주)업사이트" period="2024.08 — 2024.12" role="Frontend Developer · 인턴 · 서울 청년 예비인턴" details={upsiteDetails} />
       </ResumeSection>
 
