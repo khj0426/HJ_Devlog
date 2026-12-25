@@ -3,10 +3,13 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
 import Comments from '@/components/Comments';
+import PostNavigation from '@/components/PostNavigation';
 import PostGraph from '@/components/PostGraph';
+import ReadingExperience from '@/components/ReadingExperience';
 import RelatedPosts from '@/components/RelatedPosts';
 import { buildLocalGraph, loadGraphPosts, rankRelatedPosts } from '@/content/graph';
 import { postLoaders, type PostSlug } from '@/content/posts';
+import { getAdjacentPosts } from '@/content/reading';
 
 type PageProps = { params: Promise<{ slug: string }> };
 
@@ -45,6 +48,7 @@ export default async function BlogPost({ params }: PageProps) {
   const posts = await loadGraphPosts();
   const localGraph = buildLocalGraph(posts, post.slug);
   const relatedPosts = rankRelatedPosts(posts, post.slug);
+  const adjacentPosts = getAdjacentPosts(posts, post.slug);
   return (
     <>
       <nav
@@ -59,7 +63,11 @@ export default async function BlogPost({ params }: PageProps) {
           <span className="ml-1">글 목록</span>
         </Link>
       </nav>
-      <Post />
+      <ReadingExperience title={post.title} />
+      <article id="post-content" className="post-content">
+        <Post />
+      </article>
+      <PostNavigation {...adjacentPosts} />
       {localGraph.links.length > 0 ? (
         <section aria-labelledby="post-graph-title" className="mt-12">
           <div className="mb-3 flex items-center justify-between gap-4">

@@ -2,6 +2,7 @@ import type { ComponentPropsWithoutRef } from 'react';
 import Link from 'next/link';
 import { highlight } from 'sugar-high';
 
+import CodeBlock from '@/components/CodeBlock';
 import { resolvePostImageSource } from '@/content/post-assets';
 
 type HeadingProps = ComponentPropsWithoutRef<'h1'>;
@@ -32,6 +33,7 @@ const components = {
       {...props}
     />
   ),
+  pre: CodeBlock,
   code: ({ children, ...props }: ComponentPropsWithoutRef<'code'>) => {
     const codeHTML = highlight(children as string);
     return <code dangerouslySetInnerHTML={{ __html: codeHTML }} {...props} />;
