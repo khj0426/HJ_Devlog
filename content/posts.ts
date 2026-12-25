@@ -5,8 +5,13 @@ export type PostMetadata = {
   title: string;
   description: string;
   date: string;
+  updatedAt?: string;
   tags: string[];
   image?: string;
+  series?: {
+    name: string;
+    order: number;
+  };
 };
 
 export type PostModule = {
