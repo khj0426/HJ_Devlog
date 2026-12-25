@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { highlight } from 'sugar-high';
 
 import CodeBlock from '@/components/CodeBlock';
+import PostImage from '@/components/PostImage';
 import { resolvePostImageSource } from '@/content/post-assets';
 
 type HeadingProps = ComponentPropsWithoutRef<'h1'>;
@@ -27,11 +28,7 @@ const components = {
     return <a href={href} target="_blank" rel="noopener noreferrer" className={className} {...props}>{children}</a>;
   },
   img: ({ src, ...props }: ImageProps) => (
-    <img
-      src={typeof src === 'string' ? resolvePostImageSource(src) : src}
-      loading="lazy"
-      {...props}
-    />
+    <PostImage src={typeof src === 'string' ? resolvePostImageSource(src) : undefined} {...props} />
   ),
   pre: CodeBlock,
   code: ({ children, ...props }: ComponentPropsWithoutRef<'code'>) => {
